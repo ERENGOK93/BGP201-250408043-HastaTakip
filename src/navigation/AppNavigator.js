@@ -5,6 +5,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 
 import HomeScreen from '../screens/HomeScreen';
+import SurgeryPrepScreen from '../screens/SurgeryPrepScreen';
+import TreatmentPrepScreen from '../screens/TreatmentPrepScreen';
 import HealthScreen from '../screens/HealthScreen';
 import LabResultsScreen from '../screens/LabResultsScreen';
 import { colors } from '../theme/theme';
@@ -22,6 +24,8 @@ function HomeStackNavigator() {
   return (
     <HomeStack.Navigator screenOptions={{ headerShown: false }}>
       <HomeStack.Screen name="HomeMain" component={HomeScreen} />
+      <HomeStack.Screen name="SurgeryPrep" component={SurgeryPrepScreen} />
+      <HomeStack.Screen name="TreatmentPrep" component={TreatmentPrepScreen} />
     </HomeStack.Navigator>
   );
 }
