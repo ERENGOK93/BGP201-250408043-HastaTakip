@@ -1,14 +1,20 @@
 import React from 'react';
 import { TouchableOpacity, View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, radius } from '../theme/theme';
+import { colors, spacing, radius } from '../constants/theme';
+import type { UpcomingSurgery } from '../types';
 
-export default function SurgeryBanner({ surgery, onPress }) {
+interface SurgeryBannerProps {
+  surgery: UpcomingSurgery;
+  onPress: () => void;
+}
+
+export default function SurgeryBanner({ surgery, onPress }: SurgeryBannerProps) {
   return (
     <TouchableOpacity style={styles.card} activeOpacity={0.85} onPress={onPress}>
       <View style={styles.topRow}>
         <View style={styles.iconWrap}>
-          <Ionicons name="cut" size={20} color="#fff" />
+          <Ionicons name="cut" size={20} color={colors.white} />
         </View>
         <View style={{ flex: 1 }}>
           <Text style={styles.label}>Yaklaşan Ameliyatınız Var</Text>
@@ -17,7 +23,7 @@ export default function SurgeryBanner({ surgery, onPress }) {
       </View>
 
       <View style={styles.dateRow}>
-        <Ionicons name="calendar-outline" size={15} color="#fff" />
+        <Ionicons name="calendar-outline" size={15} color={colors.white} />
         <Text style={styles.dateText}>
           {surgery.date} — Saat {surgery.time}
         </Text>
@@ -25,7 +31,7 @@ export default function SurgeryBanner({ surgery, onPress }) {
 
       <View style={styles.ctaRow}>
         <Text style={styles.ctaText}>Ameliyat Hazırlık Bilgilerini Gör</Text>
-        <Ionicons name="arrow-forward-circle" size={20} color="#fff" />
+        <Ionicons name="arrow-forward-circle" size={20} color={colors.white} />
       </View>
     </TouchableOpacity>
   );
@@ -49,7 +55,7 @@ const styles = StyleSheet.create({
     marginRight: spacing.sm,
   },
   label: { color: 'rgba(255,255,255,0.85)', fontSize: 11.5, fontWeight: '600' },
-  name: { color: '#fff', fontSize: 15.5, fontWeight: '700', marginTop: 1 },
+  name: { color: colors.white, fontSize: 15.5, fontWeight: '700', marginTop: 1 },
   dateRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -59,7 +65,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     marginBottom: spacing.sm,
   },
-  dateText: { color: '#fff', fontSize: 12.5, fontWeight: '600', marginLeft: 6 },
+  dateText: { color: colors.white, fontSize: 12.5, fontWeight: '600', marginLeft: 6 },
   ctaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  ctaText: { color: '#fff', fontSize: 13, fontWeight: '700' },
+  ctaText: { color: colors.white, fontSize: 13, fontWeight: '700' },
 });

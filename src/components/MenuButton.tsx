@@ -1,19 +1,29 @@
 import React from 'react';
 import { TouchableOpacity, View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, radius, shadow } from '../theme/theme';
+import { colors, spacing, radius, shadow } from '../constants/theme';
+import type { IoniconName } from '../types';
 
-// Bilgiyi doğrudan göstermek yerine büyük bir buton olarak sunar;
-// hassas bilgi (kronik hastalık, hastane vb.) ancak dokunulunca açılır.
-export default function MenuButton({ icon, iconColor, title, subtitle, onPress, accentColor }) {
+interface MenuButtonProps {
+  icon: IoniconName;
+  iconColor?: string;
+  title: string;
+  subtitle?: string;
+  onPress: () => void;
+  accentColor?: string;
+}
+
+export default function MenuButton({
+  icon,
+  iconColor,
+  title,
+  subtitle,
+  onPress,
+  accentColor,
+}: MenuButtonProps) {
   return (
     <TouchableOpacity style={styles.button} activeOpacity={0.7} onPress={onPress}>
-      <View
-        style={[
-          styles.iconWrap,
-          { backgroundColor: (accentColor || colors.primary) + '1A' },
-        ]}
-      >
+      <View style={[styles.iconWrap, { backgroundColor: (accentColor || colors.primary) + '1A' }]}>
         <Ionicons name={icon} size={24} color={accentColor || iconColor || colors.primary} />
       </View>
       <View style={styles.textWrap}>

@@ -1,6 +1,7 @@
-// Onkoloji (Kanser) Hastalarına Özel Veri Modeli
+import type { PatientData } from '../types';
 
-export const patient = {
+// Onkoloji (Kanser) Hastalarına Özel Veri Modeli
+export const patient: PatientData = {
   name: 'Ahmet Yılmaz',
   age: 54,
   bloodType: '0 Rh+',
@@ -28,7 +29,7 @@ export const patient = {
       value: '36.7',
       unit: '°C',
       target: '< 38.0 °C',
-      status: 'normal', // 38 üstü onkolojide acildir (Febril Nötropeni)
+      status: 'normal',
       time: 'Bugün 10:00',
       icon: 'thermometer-outline',
     },
@@ -64,7 +65,6 @@ export const patient = {
     },
   ],
 
-  // YENİ: Aldığı - Çıkardığı Takibi (AÇT) Başlangıç Kayıtları ve Porsiyon Şablonları
   intakeOutput: {
     intakePresets: [
       { id: 'in1', label: '1 Su Bardağı Su', portion: '1 Porsiyon (Bardak)', amount: 200, type: 'Sıvı' },
@@ -89,7 +89,6 @@ export const patient = {
     ],
   },
 
-  // YENİ: Evde Bakım Eğitimleri ve Video Alanları
   homeCareGuides: [
     {
       id: 'stoma',
@@ -152,7 +151,6 @@ export const patient = {
     },
   ],
 
-  // YENİ: Kemoterapi, İmmünoterapi ve Radyoterapi Rehberi (Öncesi ve Sonrası)
   cancerTreatments: [
     {
       id: 'chemo',
@@ -177,7 +175,7 @@ export const patient = {
         'Tuvaleti kullandıktan sonra ilk 48 saat sifonu kapak kapalıyken 2 kez çekin ve ellerinizi bol sabunla yıkayın.',
         'Oksaliplatin ilacına bağlı soğuk hassasiyeti olabileceği için ilk 5 gün soğuk su içmeyin, buzdolabından çıplak elle bir şey almayın.',
         'Tedaviden sonraki 7. ile 14. günler arası bağışıklığınızın en düşük olduğu (Nadir) dönemdir; kalabalık ortamlara girmeyin ve maske takın.',
-        'Ateşiniz 38.0°C ve üzerine çıkarsa, durdurulamayan kusma veya günde 4\'ten fazla ishal olursa beklemeyip Acil Servise başvurun.',
+        "Ateşiniz 38.0°C ve üzerine çıkarsa, durdurulamayan kusma veya günde 4'ten fazla ishal olursa beklemeyip Acil Servise başvurun.",
       ],
     },
     {
@@ -354,7 +352,7 @@ export const patient = {
     text:
       'Ahmet Bey, Nötrofil (ANC) değeriniz 1.800 ile kemoterapi almanız için güvenli sınırın üzerinde. ' +
       'Tümör belirteçleriniz (CEA ve CA 19-9) normal aralığa geriledi, tedaviye yanıtımız çok güzel. ' +
-      'Hemoglobin değerinizde hafif bir düşüş var, beslenmenize dikkat edin. 29 Ekim\'deki 4. kür ' +
+      "Hemoglobin değerinizde hafif bir düşüş var, beslenmenize dikkat edin. 29 Ekim'deki 4. kür " +
       'kemoterapiniz onaylandı. Bulantı önleyici ve bağışıklık destekleyici reçetenizi online tanımladım.',
   },
 
@@ -372,9 +370,9 @@ export const patient = {
     estimatedDuration: 'Yaklaşık 1.5 - 2 saat',
 
     fasting: {
-      foodCutoff: 'Ameliyattan önceki gece saat 24:00\'ten itibaren hiçbir şey yemeyin.',
+      foodCutoff: "Ameliyattan önceki gece saat 24:00'ten itibaren hiçbir şey yemeyin.",
       foodHoursBefore: 8,
-      waterCutoff: 'Ameliyat saatine 2 saat kalana kadar (06:30\'a kadar) az miktarda berrak su içebilirsiniz, sonrasında su dahil hiçbir şey içmeyin.',
+      waterCutoff: "Ameliyat saatine 2 saat kalana kadar (06:30'a kadar) az miktarda berrak su içebilirsiniz, sonrasında su dahil hiçbir şey içmeyin.",
       waterHoursBefore: 2,
       note: 'Bağırsak hazırlığı için doktorunuzun verdiği özel solüsyon haricinde katı gıda kesinlikle almayın.',
     },

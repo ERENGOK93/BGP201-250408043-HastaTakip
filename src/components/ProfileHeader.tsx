@@ -1,9 +1,16 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, radius } from '../theme/theme';
+import { colors, spacing, radius } from '../constants/theme';
 
-export default function ProfileHeader({ name, age, bloodType, diagnosis }) {
+interface ProfileHeaderProps {
+  name: string;
+  age: number;
+  bloodType: string;
+  diagnosis: string;
+}
+
+export default function ProfileHeader({ name, age, bloodType, diagnosis }: ProfileHeaderProps) {
   const initials = name
     .split(' ')
     .map((n) => n[0])
@@ -28,10 +35,7 @@ export default function ProfileHeader({ name, age, bloodType, diagnosis }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-    paddingVertical: spacing.lg,
-  },
+  container: { alignItems: 'center', paddingVertical: spacing.lg },
   avatar: {
     width: 84,
     height: 84,
@@ -41,22 +45,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: spacing.sm,
   },
-  avatarText: {
-    color: '#fff',
-    fontSize: 28,
-    fontWeight: '700',
-  },
-  name: {
-    fontSize: 19,
-    fontWeight: '700',
-    color: colors.text,
-  },
-  subInfo: {
-    fontSize: 13,
-    color: colors.textMuted,
-    marginTop: 2,
-    marginBottom: spacing.sm,
-  },
+  avatarText: { color: colors.white, fontSize: 28, fontWeight: '700' },
+  name: { fontSize: 19, fontWeight: '700', color: colors.text },
+  subInfo: { fontSize: 13, color: colors.textMuted, marginTop: 2, marginBottom: spacing.sm },
   diagnosisPill: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -65,10 +56,5 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: radius.lg,
   },
-  diagnosisText: {
-    color: colors.primaryDark,
-    fontSize: 12.5,
-    fontWeight: '600',
-    marginLeft: 6,
-  },
+  diagnosisText: { color: colors.primaryDark, fontSize: 12.5, fontWeight: '600', marginLeft: 6 },
 });

@@ -1,16 +1,24 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing } from '../theme/theme';
+import { colors, spacing } from '../constants/theme';
+import type { IoniconName, LabStatus } from '../types';
 
-// status: 'normal' | 'high' | 'low'
-const STATUS_MAP = {
+interface LabResultRowProps {
+  name: string;
+  value: string;
+  unit: string;
+  range: string;
+  status: LabStatus;
+}
+
+const STATUS_MAP: Record<LabStatus, { icon: IoniconName; color: string; label: string }> = {
   normal: { icon: 'checkmark-circle', color: colors.accent, label: 'Normal' },
   high: { icon: 'arrow-up-circle', color: colors.danger, label: 'Yüksek' },
   low: { icon: 'arrow-down-circle', color: colors.warning, label: 'Düşük' },
 };
 
-export default function LabResultRow({ name, value, unit, range, status }) {
+export default function LabResultRow({ name, value, unit, range, status }: LabResultRowProps) {
   const meta = STATUS_MAP[status] || STATUS_MAP.normal;
 
   return (

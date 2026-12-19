@@ -3,5 +3,7 @@
 .vscode/
 dist/
 web-build/
-
+.env
+.env*.local
 *.rar
+*.zip

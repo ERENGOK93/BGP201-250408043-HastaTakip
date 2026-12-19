@@ -1,10 +1,14 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing } from '../theme/theme';
+import { colors, spacing } from '../constants/theme';
 
-// type: 'recommended' (yeşil) | 'avoid' (kırmızı)
-export default function DietFoodItem({ text, type }) {
+interface DietFoodItemProps {
+  text: string;
+  type: 'recommended' | 'avoid';
+}
+
+export default function DietFoodItem({ text, type }: DietFoodItemProps) {
   const isRecommended = type === 'recommended';
   const icon = isRecommended ? 'checkmark-circle' : 'close-circle';
   const color = isRecommended ? colors.accent : colors.danger;
@@ -18,11 +22,7 @@ export default function DietFoodItem({ text, type }) {
 }
 
 const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: spacing.xs + 2,
-  },
+  row: { flexDirection: 'row', alignItems: 'center', marginBottom: spacing.xs + 2 },
   icon: { marginRight: spacing.sm },
   text: { fontSize: 13.5, color: colors.text, flex: 1, lineHeight: 19 },
 });
