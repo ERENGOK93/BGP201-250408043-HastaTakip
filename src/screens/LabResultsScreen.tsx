@@ -7,6 +7,7 @@ import SectionTitle from '../components/SectionTitle';
 import LabResultRow from '../components/LabResultRow';
 import { colors, spacing, radius, shadow } from '../constants/theme';
 import { patient } from '../data/patientData';
+import LabPhotoPicker from '../components/LabPhotoPicker';
 import type { LabItem } from '../types';
 
 interface LabListItem extends LabItem {
@@ -58,6 +59,8 @@ export default function LabResultsScreen() {
         ListHeaderComponent={
           <>
             <Text style={styles.headerTitle}>Tahlil Sonuçları</Text>
+
+            <LabPhotoPicker />
 
             <View style={styles.searchWrap}>
               <Ionicons name="search" size={18} color={colors.textMuted} />

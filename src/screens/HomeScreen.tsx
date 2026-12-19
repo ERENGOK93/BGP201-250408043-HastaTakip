@@ -1,5 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  ActivityIndicator,
+  RefreshControl,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import type { CompositeScreenProps } from '@react-navigation/native';
@@ -25,6 +33,7 @@ export default function HomeScreen({ navigation }: Props) {
   const [weather, setWeather] = useState<WeatherAdvice | null>(null);
   const [weatherLoading, setWeatherLoading] = useState(true);
   const [weatherError, setWeatherError] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
 
   const loadWeather = async () => {
     setWeatherLoading(true);
@@ -36,6 +45,15 @@ export default function HomeScreen({ navigation }: Props) {
       setWeatherError('Hava durumu uyarısı yüklenemedi.');
     } finally {
       setWeatherLoading(false);
+    }
+  };
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await loadWeather();
+    } finally {
+      setRefreshing(false);
     }
   };
 
@@ -57,7 +75,18 @@ export default function HomeScreen({ navigation }: Props) {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            colors={[colors.primary]}
+            tintColor={colors.primary}
+          />
+        }
+      >
         <View style={styles.topBar}>
           <View style={{ flex: 1 }}>
             <Text style={styles.greeting}>Onkoloji Takip Asistanı 🎗️</Text>

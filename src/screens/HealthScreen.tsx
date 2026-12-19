@@ -8,6 +8,7 @@ import {
   TextInput,
   Alert,
   ActivityIndicator,
+  RefreshControl,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -33,6 +34,7 @@ export default function HealthScreen() {
   const [logs, setLogs] = useState<ActLog[]>([]);
   const [loadingLogs, setLoadingLogs] = useState(true);
   const [logsError, setLogsError] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
 
   const [customTitle, setCustomTitle] = useState('');
   const [customPortion, setCustomPortion] = useState('');
@@ -53,6 +55,15 @@ export default function HealthScreen() {
       setLogsError('Firestore kayıtları yüklenemedi. İnternet veya Firebase ayarlarınızı kontrol edin.');
     } finally {
       setLoadingLogs(false);
+    }
+  };
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await loadLogs();
+    } finally {
+      setRefreshing(false);
     }
   };
 
@@ -141,7 +152,18 @@ export default function HealthScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            colors={[colors.primary]}
+            tintColor={colors.primary}
+          />
+        }
+      >
         <Text style={styles.headerTitle}>Takip & Evde Bakım</Text>
 
         <View style={styles.topTabs}>
