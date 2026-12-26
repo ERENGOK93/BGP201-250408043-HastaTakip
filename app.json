@@ -17,13 +17,19 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#F4F7FB"
-      }
+      },
+      "package": "com.erengok.hastatakip"
     },
     "web": {
       "bundler": "metro"
     },
     "plugins": [
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "2540ed98-73ac-42a9-9c8a-2fecea112516"
+      }
+    }
   }
 }
