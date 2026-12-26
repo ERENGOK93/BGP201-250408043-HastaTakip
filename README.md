@@ -87,8 +87,8 @@ Onkoloji tedavisi gören hastaların günlük tedavi süreçlerini, ilaç takibi
 ---
 
 ## Demo Videosu
-Uygulamanın 2–3 dakikalık çalışma videosu:
-* [Demo Videosunu İzle](docs/demo.mp4)
+- [Uygulama Demo Videosunu İzle (Google Drive)](https://drive.google.com/file/d/1_XhtJbpbHURbwTBMcvVnd8qdkEtcxWoV/view?usp=sharing)
+- Ayrıca repo içi kopya: `docs/demo.mp4`
 
 ---
 
