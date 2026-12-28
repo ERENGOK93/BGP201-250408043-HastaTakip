@@ -4,7 +4,7 @@
 **Öğrenci:** Eren Gök  
 **Öğrenci No:** 250408043  
 **Depo:** `BGP201-250408043-HastaTakip`
-
+**Proje Sunumu:** [Hasta Takip Uygulaması Sunumu (PDF)](./docs/HastaTakip-Sunum.pdf)
 ---
 
 ## Uygulamanın Amacı
